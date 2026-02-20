@@ -1,12 +1,12 @@
 import React from "react";
 
-export const PixelLogo: React.FC<{ className?: string }> = ({ className }) => (
+export const PixelLogo: React.FC<{ className?: string; }> = ({ className }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
     fill="currentColor"
     className={className}
-    shapeRendering="crispEdges" // This is key for the pixel look
+    shapeRendering="crispEdges"
   >
     {/* 'C' */}
     <rect x="2" y="4" width="8" height="2" />

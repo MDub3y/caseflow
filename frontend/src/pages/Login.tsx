@@ -35,7 +35,7 @@ export const Login: React.FC = () => {
       toast({
         title: "Welcome back!",
         description: "Successfully signed in to CaseFlow.",
-        variant: "success", // Ensure you have this variant or use 'default'
+        variant: "success",
       });
       navigate("/import");
     } catch (err: any) {
@@ -66,13 +66,11 @@ export const Login: React.FC = () => {
           </div>
         </div>
       </header>
-      {/* Background Gradients */}
+
       <div className="absolute inset-0 z-0">
-        {/* Light Mode Gradient: Soft Blue/Purple */}
         <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-blue-100/50 via-background to-background dark:hidden"></div>
         <div className="absolute bottom-0 right-0 w-full h-full bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-purple-100/50 via-background to-background dark:hidden"></div>
 
-        {/* Dark Mode Gradient: Deep Blue/Navy */}
         <div className="absolute top-[-20%] right-[-10%] w-[800px] h-[800px] rounded-full bg-primary/5 blur-[100px] hidden dark:block"></div>
         <div className="absolute bottom-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full bg-blue-600/10 blur-[120px] hidden dark:block"></div>
       </div>

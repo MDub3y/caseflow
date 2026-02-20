@@ -3,8 +3,8 @@ import parsePhoneNumber from 'libphonenumber-js';
 
 export const normalizePhone = (phone: string | null | undefined): string | null => {
     if (!phone) return null;
-    const phoneNumber = parsePhoneNumber(phone, 'US'); // Default region
-    return phoneNumber?.isValid() ? phoneNumber.format('E.164') : phone; // Return original if invalid to allow manual fix later if needed, or null
+    const phoneNumber = parsePhoneNumber(phone, 'US');
+    return phoneNumber?.isValid() ? phoneNumber.format('E.164') : phone;
 };
 
 export const loginSchema = z.object({

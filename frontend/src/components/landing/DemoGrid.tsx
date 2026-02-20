@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { cn } from "@/lib/utils"; // Ensure utility exists
+import { cn } from "@/lib/utils";
 
 interface RowData {
   id: number;
@@ -68,11 +68,10 @@ export function DemoGrid() {
     phase: "waiting",
   });
 
-  // Loop Animation Logic
   useEffect(() => {
     const runAnimationCycle = async () => {
       await new Promise((resolve) => setTimeout(resolve, 2000));
-      setRows([...INITIAL_DATA]); // Reset
+      setRows([...INITIAL_DATA]);
 
       const errorRow = INITIAL_DATA.find((r) => r.status === "Error");
       if (!errorRow) return;
@@ -91,14 +90,12 @@ export function DemoGrid() {
     }
   }, [typingAnimation.active]);
 
-  // Typing Effect Logic
   useEffect(() => {
     if (typingAnimation.phase !== "typing") return;
 
     const { currentText, targetText, rowId } = typingAnimation;
 
     if (currentText === targetText) {
-      // Finished typing this cell
       setTimeout(() => {
         setRows((prevRows) =>
           prevRows.map((row) =>
@@ -108,7 +105,6 @@ export function DemoGrid() {
           )
         );
 
-        // Look for next error
         setTimeout(() => {
           const nextError = rows.find(
             (r) => r.status === "Error" && r.id !== rowId
@@ -118,11 +114,10 @@ export function DemoGrid() {
               active: true,
               rowId: nextError.id,
               currentText: nextError.email,
-              targetText: nextError.email + ".com", // Simulating fix
+              targetText: nextError.email + ".com",
               phase: "typing",
             });
           } else {
-            // All fixed, restart loop
             setTypingAnimation({
               active: false,
               rowId: 0,
@@ -136,16 +131,14 @@ export function DemoGrid() {
       return;
     }
 
-    // Type next char
     const timer = setTimeout(() => {
       const nextText = targetText.slice(0, currentText.length + 1);
       setTypingAnimation((prev) => ({ ...prev, currentText: nextText }));
-    }, 100); // Typing speed
+    }, 100);
 
     return () => clearTimeout(timer);
   }, [typingAnimation, rows]);
 
-  // Manual Interactions (Optional for demo)
   const isValidEmail = (email: string) =>
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
@@ -186,10 +179,8 @@ export function DemoGrid() {
 
   return (
     <div className="w-full bg-card border border-border/50 rounded-xl overflow-hidden shadow-2xl relative group">
-      {/* Top Bar Decoration */}
       <div className="h-1 w-full bg-gradient-to-r from-primary via-blue-400 to-primary opacity-75" />
 
-      {/* Fake Browser Toolbar */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-border/50 bg-muted/30">
         <div className="flex space-x-2">
           <div className="w-3 h-3 rounded-full bg-red-500/80" />
@@ -207,7 +198,6 @@ export function DemoGrid() {
         </div>
       </div>
 
-      {/* Table */}
       <div className="overflow-x-auto">
         <table className="w-full text-sm text-left">
           <thead className="text-xs text-muted-foreground uppercase bg-muted/40 font-medium border-b border-border">
@@ -250,7 +240,7 @@ export function DemoGrid() {
                     onClick={() => handleCellClick(row.id, "email")}
                   >
                     {editingCell?.id === row.id &&
-                    editingCell?.field === "email" ? (
+                      editingCell?.field === "email" ? (
                       <input
                         autoFocus
                         className="bg-background border border-primary rounded px-2 py-1 w-full focus:outline-none text-foreground shadow-sm"

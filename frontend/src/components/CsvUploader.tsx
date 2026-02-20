@@ -24,7 +24,6 @@ export const CsvUploader: React.FC<CsvUploaderProps> = ({
     (file: File) => {
       setIsProcessing(true);
 
-      // Validate file type
       if (!file.name.endsWith(".csv")) {
         toast({
           variant: "destructive",
@@ -35,7 +34,6 @@ export const CsvUploader: React.FC<CsvUploaderProps> = ({
         return;
       }
 
-      // Validate file size
       const fileSizeKB = file.size / 1024;
       if (fileSizeKB > maxSizeKB) {
         toast({
@@ -47,7 +45,6 @@ export const CsvUploader: React.FC<CsvUploaderProps> = ({
         return;
       }
 
-      // Parse CSV
       Papa.parse(file, {
         header: true,
         skipEmptyLines: true,

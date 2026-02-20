@@ -15,7 +15,6 @@ export class UserService {
             { expiresIn: "15m" }
         );
 
-        // Ideally store refresh token hash in DB
         return { user: { id: user.id, email: user.email, role: user.role }, accessToken };
     }
 }

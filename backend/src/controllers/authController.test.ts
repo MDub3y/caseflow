@@ -2,7 +2,6 @@ import { Request, Response } from 'express';
 import { login } from './authController';
 import { UserService } from '../services/UserService';
 
-// Mock the UserService
 jest.mock('../services/UserService');
 
 describe('AuthController', () => {
@@ -23,8 +22,7 @@ describe('AuthController', () => {
 
   it('should return 200 and token on successful login', async () => {
     mockRequest.body = { email: 'test@example.com', password: 'password' };
-    
-    // Mock the service response
+
     (UserService.prototype.login as jest.Mock).mockResolvedValue({
       user: { id: '1', email: 'test@example.com', role: 'USER' },
       accessToken: 'fake-token',
@@ -39,11 +37,11 @@ describe('AuthController', () => {
   });
 
   it('should call next with error if validation fails', async () => {
-    mockRequest.body = { email: 'invalid-email' }; // Missing password
+    mockRequest.body = { email: 'invalid-email' };
 
     await login(mockRequest as Request, mockResponse as Response, nextFunction);
 
     expect(nextFunction).toHaveBeenCalled();
-    expect(nextFunction.mock.calls[0][0]).toBeInstanceOf(Error); // Zod error
+    expect(nextFunction.mock.calls[0][0]).toBeInstanceOf(Error);
   });
 });

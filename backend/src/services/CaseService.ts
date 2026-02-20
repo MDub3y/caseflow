@@ -16,7 +16,7 @@ export class CaseService {
         }
 
         const items = await prisma.case.findMany({
-            take: limit + 1, // +1 to check for next page
+            take: limit + 1,
             skip: cursor ? 1 : 0,
             cursor: cursor ? { id: cursor } : undefined,
             where,

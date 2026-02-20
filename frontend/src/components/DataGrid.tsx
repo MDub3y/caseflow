@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Trash2, AlertCircle } from "lucide-react";
 import { useAuthStore } from "@/store/authStore";
-import { StatusBadge } from "./grid-parts/StatusBadge"; // Imported
+import { StatusBadge } from "./grid-parts/StatusBadge";
 
 interface DataGridProps {
   rows: CSVRow[];
@@ -47,7 +47,6 @@ export const DataGrid: React.FC<DataGridProps> = ({
     const fields = Object.keys(firstRow.data);
 
     return [
-      // Selection Column
       {
         id: "select",
         size: 40,
@@ -72,7 +71,7 @@ export const DataGrid: React.FC<DataGridProps> = ({
           </div>
         ),
       },
-      // Row Number
+
       {
         accessorKey: "rowNumber",
         header: "#",
@@ -83,12 +82,12 @@ export const DataGrid: React.FC<DataGridProps> = ({
           </div>
         ),
       },
-      // Dynamic Data Columns
+
       ...fields.map((field) => ({
         accessorKey: `data.${field}`,
         header: field.replace(/_/g, " ").toUpperCase(),
         size: 180,
-        cell: ({ row }: { row: any }) => {
+        cell: ({ row }: { row: any; }) => {
           const value = row.original.data[field];
           const error = row.original.errors[field];
           const isEditable = !!onCellEdit;
@@ -138,7 +137,7 @@ export const DataGrid: React.FC<DataGridProps> = ({
           );
         },
       })),
-      // Status Column (Used extracted component)
+
       {
         id: "status",
         header: "Status",
@@ -147,7 +146,7 @@ export const DataGrid: React.FC<DataGridProps> = ({
           <StatusBadge status={row.original.isValid} type="validation" />
         ),
       },
-      // Actions Column
+
       {
         id: "actions",
         header: "",

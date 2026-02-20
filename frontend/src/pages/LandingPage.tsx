@@ -39,7 +39,6 @@ export const LandingPage: React.FC = () => {
 
       {/* Hero Section */}
       <section className="relative pt-20 pb-32 lg:pt-32 lg:pb-48 overflow-hidden">
-        {/* Background Gradients */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl z-0 pointer-events-none">
           <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[100px] opacity-50 mix-blend-multiply dark:mix-blend-screen animate-blob"></div>
           <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-blue-400/20 rounded-full blur-[100px] opacity-50 mix-blend-multiply dark:mix-blend-screen animate-blob animation-delay-2000"></div>
@@ -47,7 +46,6 @@ export const LandingPage: React.FC = () => {
 
         <div className="container relative z-10">
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-            {/* Hero Text */}
             <div className="flex-1 text-center lg:text-left">
               <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-sm font-medium text-primary mb-6">
                 <span className="flex h-2 w-2 rounded-full bg-primary mr-2 animate-pulse"></span>
@@ -84,7 +82,6 @@ export const LandingPage: React.FC = () => {
               </div>
 
               <div className="mt-10 flex items-center justify-center lg:justify-start gap-8 text-muted-foreground grayscale opacity-70">
-                {/* Simple logos or text for social proof */}
                 <span className="font-semibold text-sm">
                   TRUSTED BY TEAMS AT
                 </span>
@@ -94,13 +91,11 @@ export const LandingPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Hero Visual (The Animated Grid) */}
             <div className="flex-1 w-full max-w-xl lg:max-w-none perspective-1000">
               <div className="relative transform lg:rotate-y-[-5deg] lg:rotate-x-[5deg] transition-transform duration-500 hover:rotate-0">
                 <div className="absolute -inset-1 bg-gradient-to-r from-primary to-blue-600 rounded-xl blur opacity-30 dark:opacity-50"></div>
                 <DemoGrid />
 
-                {/* Floating Badge */}
                 <div className="absolute -right-6 bg-card border border-border p-4 rounded-lg shadow-xl flex items-center gap-3 animate-bounce-slow hidden md:flex">
                   <div className="bg-green-100 dark:bg-green-900/30 p-2 rounded-full">
                     <CheckCircle className="h-6 w-6 text-green-600 dark:text-green-400" />

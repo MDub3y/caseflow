@@ -2,7 +2,6 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { useCsvStore } from './csvStore';
 
 describe('CSV Store Logic', () => {
-    // Reset store before each test to ensure a clean state
     beforeEach(() => {
         useCsvStore.setState({
             rows: [],
@@ -19,9 +18,8 @@ describe('CSV Store Logic', () => {
 
         const { rows } = useCsvStore.getState();
         expect(rows.length).toBe(1);
-        expect(rows[0].data.priority).toBe('LOW'); // Default value
-        expect(rows[0].isValid).toBe(false); // Should be invalid (Missing Name/ID)
-        // Check if errors exist
+        expect(rows[0].data.priority).toBe('LOW');
+        expect(rows[0].isValid).toBe(false);
         expect(rows[0].errors.applicant_name).toBeDefined();
     });
 
@@ -45,18 +43,16 @@ describe('CSV Store Logic', () => {
                 case_id: 'C-1',
                 applicant_name: 'John',
                 dob: '1990-01-01',
-                phone: '(202) 555-0199', // Valid US Format
+                phone: '(202) 555-0199',
                 priority: 'LOW'
             }
         ];
 
         setRawData(rawData, 'test.csv');
 
-        // Apply Fix
         fixAllRows();
 
         const { rows } = useCsvStore.getState();
-        // Should convert to E.164
         expect(rows[0].data.phone).toBe('+12025550199');
     });
 

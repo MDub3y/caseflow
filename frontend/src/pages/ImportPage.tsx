@@ -150,7 +150,6 @@ export const ImportPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Step 1: Upload or Start */}
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold text-foreground">
@@ -181,7 +180,6 @@ export const ImportPage: React.FC = () => {
         {rows.length === 0 && <CsvUploader onFileUpload={handleFileUpload} />}
       </section>
 
-      {/* Step 2: Validation & Grid */}
       {rows.length > 0 && (
         <section className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
           <div className="flex items-center justify-between">
@@ -189,9 +187,7 @@ export const ImportPage: React.FC = () => {
               Step 2: Validate & Fix
             </h2>
 
-            {/* ROW ACTIONS TOOLBAR */}
             <div className="flex items-center gap-2">
-              {/* RBAC CHECK: Only render if role is explicitly ADMIN */}
               {user?.role === "ADMIN" && selectedIndices.length > 0 && (
                 <Button
                   variant="destructive"
@@ -269,7 +265,6 @@ export const ImportPage: React.FC = () => {
         </section>
       )}
 
-      {/* Results Dialog */}
       <Dialog open={showResultDialog} onOpenChange={setShowResultDialog}>
         <DialogContent className="sm:max-w-3xl bg-background border-border text-foreground">
           <DialogHeader>
@@ -282,7 +277,6 @@ export const ImportPage: React.FC = () => {
           </DialogHeader>
 
           <div className="grid grid-cols-4 gap-4 py-4">
-            {/* Created - Green */}
             <div className="flex flex-col items-center p-4 text-center border rounded-lg bg-green-50 border-green-100 dark:bg-green-950/30 dark:border-green-900/50">
               <div className="p-2 mb-2 rounded-full bg-green-100 dark:bg-green-900/50">
                 <CheckCircle2 className="w-6 h-6 text-green-600 dark:text-green-400" />
@@ -295,7 +289,6 @@ export const ImportPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Updated - Blue */}
             <div className="flex flex-col items-center p-4 text-center border rounded-lg bg-blue-50 border-blue-100 dark:bg-blue-950/30 dark:border-blue-900/50">
               <div className="p-2 mb-2 rounded-full bg-blue-100 dark:bg-blue-900/50">
                 <RefreshCw className="w-6 h-6 text-blue-600 dark:text-blue-400" />
@@ -308,7 +301,6 @@ export const ImportPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Skipped - Gray */}
             <div className="flex flex-col items-center p-4 text-center border rounded-lg bg-gray-50 border-gray-200 dark:bg-gray-800/30 dark:border-gray-700/50">
               <div className="p-2 mb-2 rounded-full bg-gray-200 dark:bg-gray-700/50">
                 <MinusCircle className="w-6 h-6 text-gray-600 dark:text-gray-400" />
@@ -321,7 +313,6 @@ export const ImportPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Failed - Red */}
             <div className="flex flex-col items-center p-4 text-center border rounded-lg bg-red-50 border-red-100 dark:bg-red-950/30 dark:border-red-900/50">
               <div className="p-2 mb-2 rounded-full bg-red-100 dark:bg-red-900/50">
                 <AlertCircle className="w-6 h-6 text-red-600 dark:text-red-400" />
@@ -335,7 +326,6 @@ export const ImportPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Error List */}
           {submitResult?.failed && submitResult.failed.length > 0 && (
             <div className="mt-4">
               <h4 className="mb-2 text-sm font-medium text-foreground">

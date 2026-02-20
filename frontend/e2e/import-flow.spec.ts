@@ -4,7 +4,6 @@ import { Buffer } from 'node:buffer';
 test.describe('CaseFlow End-to-End Journey', () => {
 
     test.beforeEach(async ({ page }) => {
-        // Increase timeout for CI environments
         test.setTimeout(60000);
 
         await page.goto('/login');
@@ -12,7 +11,6 @@ test.describe('CaseFlow End-to-End Journey', () => {
         await page.fill('input[type="password"]', 'Admin@123');
         await page.click('button:has-text("Sign In")');
 
-        // Wait for redirect to /import
         await page.waitForURL(/\/import/, { waitUntil: 'domcontentloaded' });
     });
 
@@ -23,22 +21,18 @@ C-E2E-2,Invalid Date,1800-01-01,jane@test.com,+12025550199,LICENSE,LOW`;
 
         const buffer = Buffer.from(fileContent);
 
-        // 1. Upload
         await page.setInputFiles('input[type="file"]', {
             name: 'e2e-test.csv',
             mimeType: 'text/csv',
             buffer,
         });
 
-        // 2. Initial Check
         const row1Input = page.locator('input[value="C-E2E-1"]');
         await expect(row1Input).toBeVisible({ timeout: 15000 });
 
-        // Check summary count
         const validCount = page.locator('.text-green-600.font-bold').first();
         await expect(validCount).toHaveText('1');
 
-        // 3. Fix Error
         const dateInput = page.locator('input[value="1800-01-01"]');
         await expect(dateInput).toBeVisible();
 
@@ -46,20 +40,16 @@ C-E2E-2,Invalid Date,1800-01-01,jane@test.com,+12025550199,LICENSE,LOW`;
         await dateInput.fill('1990-01-01');
         await page.keyboard.press('Enter');
 
-        // 4. Verify Fix
         await expect(validCount).toHaveText('2');
 
-        // 5. Submit
         const submitBtn = page.locator('button', { hasText: 'Submit 2 Valid Cases' });
         await expect(submitBtn).toBeEnabled();
         await submitBtn.click();
 
-        // 6. Success
         await expect(page.getByRole('dialog')).toBeVisible();
         await page.click('button:has-text("View Cases")');
         await page.waitForURL(/\/cases/);
 
-        // 7. Persistence
         await expect(page.getByText('C-E2E-1')).toBeVisible();
     });
 });

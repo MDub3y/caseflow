@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware'; // <--- Added persist
+import { persist } from 'zustand/middleware';
 import { CSVRow, CaseData } from '@/types';
 import { parsePhoneNumberFromString } from 'libphonenumber-js';
 
@@ -70,7 +70,6 @@ const validateRow = (data: CaseData): Record<string, string> => {
     return errors;
 };
 
-// Wrap store in persist middleware
 export const useCsvStore = create<CsvState>()(
     persist(
         (set, get) => ({
@@ -105,7 +104,7 @@ export const useCsvStore = create<CsvState>()(
                     }
 
                     return {
-                        id: idx, // Use index as ID initially
+                        id: idx,
                         rowNumber: idx + 1,
                         data,
                         errors,
@@ -178,7 +177,6 @@ export const useCsvStore = create<CsvState>()(
                 const rows = get().rows;
                 const total = rows.length;
 
-                // Calculate dynamic chunk size for UX
                 let chunkSize = 1000;
                 let delay = 0;
                 if (total < 1000) {
@@ -186,7 +184,6 @@ export const useCsvStore = create<CsvState>()(
                     delay = 50;
                 }
 
-                // Recalculate global duplicates first
                 const idCounts = new Map<string, number>();
                 rows.forEach(row => {
                     const id = row.data.case_id;
@@ -270,21 +267,20 @@ export const useCsvStore = create<CsvState>()(
             addRow: () => {
                 set(state => {
                     const newIndex = state.rows.length;
-                    // Generate a robust empty row
                     const newData: CaseData = {
-                        case_id: `NEW-${Date.now()}`, // Ensure unique ID
+                        case_id: `NEW-${Date.now()}`,
                         applicant_name: '',
-                        dob: new Date().toISOString().split('T')[0], // Default to today
+                        dob: new Date().toISOString().split('T')[0],
                         email: '',
                         phone: '',
-                        category: '' as any, // Let user select
+                        category: '' as any,
                         priority: 'LOW'
                     };
 
                     const errors = validateRow(newData);
 
                     const newRow: CSVRow = {
-                        id: Date.now(), // React key
+                        id: Date.now(),
                         rowNumber: newIndex + 1,
                         data: newData,
                         errors,
@@ -298,7 +294,6 @@ export const useCsvStore = create<CsvState>()(
                 set(state => {
                     const newRows = [...state.rows];
                     newRows.splice(index, 1);
-                    // Re-index row numbers for UI consistency
                     const reIndexed = newRows.map((r, i) => ({ ...r, rowNumber: i + 1 }));
                     return { rows: reIndexed };
                 });
@@ -313,8 +308,8 @@ export const useCsvStore = create<CsvState>()(
             },
         }),
         {
-            name: 'caseflow-storage', // Unique localstorage key
-            partialize: (state) => ({ rows: state.rows, fileName: state.fileName }), // Only persist data
+            name: 'caseflow-storage',
+            partialize: (state) => ({ rows: state.rows, fileName: state.fileName }),
         }
     )
 );

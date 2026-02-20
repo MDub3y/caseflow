@@ -39,7 +39,7 @@ interface CaseDetail {
 }
 
 export const CaseDetails: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
+  const { id } = useParams<{ id: string; }>();
   const navigate = useNavigate();
 
   const [data, setData] = useState<CaseDetail | null>(null);
@@ -61,7 +61,6 @@ export const CaseDetails: React.FC = () => {
     if (id) fetchCase();
   }, [id]);
 
-  // Helper for Badge Colors (updated to use new variants if available, or standard classes)
   const getStatusBadgeVariant = (status: string) => {
     switch (status) {
       case "RESOLVED":
@@ -99,7 +98,6 @@ export const CaseDetails: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Top Bar */}
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-4">
           <Button
@@ -138,12 +136,9 @@ export const CaseDetails: React.FC = () => {
 
       {/* Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left Column: Details */}
         <div className="lg:col-span-2 space-y-6">
-          {/* Applicant Info */}
           <Card className="bg-card border-border">
             {" "}
-            {/* Ensuring card bg */}
             <CardHeader>
               <CardTitle className="text-lg flex items-center text-card-foreground">
                 <User className="mr-2 h-5 w-5 text-muted-foreground" />
@@ -197,13 +192,12 @@ export const CaseDetails: React.FC = () => {
                 </label>
                 <div>
                   <span
-                    className={`inline-flex px-2 py-1 text-xs font-bold rounded ${
-                      data.priority === "HIGH"
-                        ? "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300"
-                        : data.priority === "MEDIUM"
+                    className={`inline-flex px-2 py-1 text-xs font-bold rounded ${data.priority === "HIGH"
+                      ? "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300"
+                      : data.priority === "MEDIUM"
                         ? "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-300"
                         : "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300"
-                    }`}
+                      }`}
                   >
                     {data.priority}
                   </span>
@@ -241,7 +235,6 @@ export const CaseDetails: React.FC = () => {
                     <span className="absolute -left-[31px] top-1 h-3 w-3 rounded-full bg-primary ring-4 ring-background"></span>
                     <p className="text-sm font-semibold text-foreground">
                       {" "}
-                      {/* Ensure text-foreground */}
                       {event.action.replace("_", " ")}
                     </p>
                     <p className="text-xs text-muted-foreground mb-1">
@@ -269,7 +262,6 @@ export const CaseDetails: React.FC = () => {
   );
 };
 
-// Helper Component (Update to use text-foreground)
 const DetailItem = ({
   label,
   value,

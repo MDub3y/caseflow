@@ -20,5 +20,4 @@ module.exports = {
   transform: {
     "^.+\\.tsx?$": "ts-jest",
   },
-  //  setupFilesAfterEnv: ["<rootDir>/tests/setup.ts"],
 };

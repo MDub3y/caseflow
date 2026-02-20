@@ -15,20 +15,16 @@ export const CasesList: React.FC = () => {
   const { toast } = useToast();
   const { user } = useAuthStore();
 
-  // State
   const [cases, setCases] = useState<any[]>([]);
   const [totalCount, setTotalCount] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Filters
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [categoryFilter, setCategoryFilter] = useState<string>("ALL");
 
-  // Selection
   const [selectedCases, setSelectedCases] = useState<string[]>([]);
 
-  // Pagination
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState(false);
 
@@ -47,7 +43,7 @@ export const CasesList: React.FC = () => {
 
       if (reset) {
         setCases(response.data.items);
-        setSelectedCases([]); // Reset selection on filter change
+        setSelectedCases([]);
       } else {
         setCases((prev) => [...prev, ...response.data.items]);
       }
@@ -67,12 +63,10 @@ export const CasesList: React.FC = () => {
     }
   };
 
-  // Initial Load & Filter Effects
   useEffect(() => {
     fetchCases(null, true);
   }, [statusFilter, categoryFilter]);
 
-  // Handlers
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     fetchCases(null, true);
